@@ -1,0 +1,6 @@
+# Copy this file to terraform.tfvars and set your own values.
+# Never put real passwords, tokens, or secrets in this example file.
+
+location    = "eastus"
+environment = "prod"
+
