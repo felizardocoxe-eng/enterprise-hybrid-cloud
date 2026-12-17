@@ -1,6 +1,2 @@
-# Copy this file to terraform.tfvars and set your own values.
-# Never put real passwords, tokens, or secrets in this example file.
-
-location    = "eastus"
-environment = "dev"
-
+rg_name = "your_resource_group_name"
+resource_group_region = "your_resource_group_location"
