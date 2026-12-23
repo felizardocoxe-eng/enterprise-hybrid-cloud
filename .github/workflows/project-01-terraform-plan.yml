@@ -1,4 +1,4 @@
-name: Azure Authentication 
+name: Plan file 
 
 run-name: Workflows triggered by  ${{ github.actor }} 
 
