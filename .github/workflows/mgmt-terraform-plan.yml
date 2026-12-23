@@ -1,0 +1,32 @@
+name: MGMT - Terraform Plan
+
+run-name: MGMT Plan triggered by ${{ github.actor }}
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+       - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform-plan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Verify Azure Authentication
+        run: az account show --output table
