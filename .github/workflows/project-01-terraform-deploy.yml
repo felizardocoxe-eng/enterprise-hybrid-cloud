@@ -1,4 +1,0 @@
-name: Terraform Deploy - Management
-
-on:
-  workflow_dispatch:
