@@ -1,7 +1,7 @@
 name: MGMT - Terraform Plan
 
 
-run-name: MGMT Plan triggered by f ${{ github.actor }}
+run-name: MGMT Plan triggered by  ${{ github.actor }}
 
 on:
   pull_request:
