@@ -14,4 +14,3 @@ module "storage_account_mgmt001" {
   container_name           = var.container_mgmt_name
 
 }
-# teste para push
