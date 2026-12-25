@@ -1,21 +1,28 @@
 name: MGMT - Terraform Plan
 
-
-
-run-name: MGMT Plan triggered by  ${{ github.actor }}
-
+run-name: MGMT Plan triggered by ${{ github.actor }}
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
+      - 'project-01-hybrid-infrastructure/terraform/modules/**'
+
+
   pull_request:
     branches:
       - main
     paths:
-       - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
+      - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
+      - 'project-01-hybrid-infrastructure/terraform/modules/**'
+
 
 permissions:
   id-token: write
   contents: read
-
+  
 jobs:
   terraform-plan:
     runs-on: ubuntu-latest
