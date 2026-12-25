@@ -5,7 +5,7 @@ run-name: MGMT Plan triggered by ${{ github.actor }}
 on:
   push:
     branches:
-      - main
+      - feature/pipeline-mgmt
     paths:
       - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
