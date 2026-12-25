@@ -3,3 +3,5 @@ module "rg_local" {
   rg_name = var.rg_name
   resource_group_region = var.resource_group_region
 }
+
+# teste file 
