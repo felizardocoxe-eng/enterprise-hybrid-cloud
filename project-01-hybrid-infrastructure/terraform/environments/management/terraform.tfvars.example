@@ -1,0 +1,17 @@
+# Name of the management Resource Group.
+rg_name = "your-management-resource-group"
+
+# Azure region for the management resources.
+resource_group_region = "indiasouthcentral"
+
+# Globally unique name for the management Storage Account.
+storage_account_mgmt_name = "your-unique-storage-account"
+
+# Storage Account performance tier.
+account_tier_mgmt = "Standard"
+
+# Storage Account replication strategy.
+account_replication_type_mgmt = "LRS"
+
+# Private Blob container name for Terraform state.
+container_mgmt_name = "tfstate"
