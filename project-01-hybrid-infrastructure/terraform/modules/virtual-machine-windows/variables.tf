@@ -7,7 +7,7 @@ variable "location" {
 }
 
 variable "network_interface_ids" {
-type  = list(string)
+  type = list(string)
 }
 
 
