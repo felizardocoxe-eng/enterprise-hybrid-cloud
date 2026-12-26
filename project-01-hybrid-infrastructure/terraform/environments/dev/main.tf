@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 module "rg_local" {
   source = "../../../../../../terraform-azure/modules/resource_group"
@@ -8,3 +9,5 @@ module "rg_local" {
 
 # teste file 
 >>>>>>> origin/main
+=======
+>>>>>>> origin/feature/pipeline-mgmt

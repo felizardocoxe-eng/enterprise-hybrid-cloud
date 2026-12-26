@@ -11,7 +11,7 @@ on:
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
       - '.github/workflows/mgmt-terraform-plan.yml'
 
-  pull_request:
+ push:
     branches:
       - main
     paths:
@@ -19,6 +19,14 @@ on:
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
       - '.github/workflows/mgmt-terraform-plan.yml'
 
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
+      - 'project-01-hybrid-infrastructure/terraform/modules/**'
+      - '.github/workflows/mgmt-terraform-plan.yml'
+  
 
 permissions:
   id-token: write
