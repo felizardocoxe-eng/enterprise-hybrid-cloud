@@ -1,8 +1,8 @@
 name: MGMT - Terraform Plan
 
 run-name: MGMT Plan triggered by ${{ github.actor }}
-
 on:
+  # 1. Development - Feature Branch
   push:
     branches:
       - feature/pipeline-mgmt
@@ -11,7 +11,8 @@ on:
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
       - '.github/workflows/mgmt-terraform-plan.yml'
 
- push:
+  # 2. Deployment - Main Branch
+  push:
     branches:
       - main
     paths:
@@ -19,6 +20,7 @@ on:
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
       - '.github/workflows/mgmt-terraform-plan.yml'
 
+  # 3. Pull Request - Main Branch
   pull_request:
     branches:
       - main
