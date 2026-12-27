@@ -17,6 +17,7 @@ permissions:
   
 jobs:
   terraform-apply:
+
     runs-on: ubuntu-latest
     defaults:
       run:
