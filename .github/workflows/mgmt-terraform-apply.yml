@@ -10,6 +10,7 @@ on:
       - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
       - '.github/workflows/mgmt-terraform-apply.yml'
+      - '.github/workflows/mgmt-terraform-plan.yml'
 
 permissions:
   id-token: write
