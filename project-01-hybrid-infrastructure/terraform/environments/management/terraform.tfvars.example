@@ -7,7 +7,7 @@ resource_group_region = "your-management-resource-group-location"
 # Globally unique name for the management Storage Account.
 storage_account_mgmt_name = "your-unique-storage-account"
 
-# Storage Account performance tier.
+# Storage Account performance tier
 account_tier_mgmt = "Standard or Premium"
 
 # Storage Account replication strategy.
