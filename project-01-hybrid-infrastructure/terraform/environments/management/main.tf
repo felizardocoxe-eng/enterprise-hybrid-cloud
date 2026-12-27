@@ -15,11 +15,3 @@ module "storage_account_mgmt001" {
   account_replication_type = var.account_replication_type_mgmt
   container_name           = var.container_mgmt_name
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-
-# teste final do push ON
->>>>>>> origin/main
-=======
->>>>>>> origin/feature/pipeline-mgmt
