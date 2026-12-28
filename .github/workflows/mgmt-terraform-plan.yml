@@ -23,7 +23,6 @@ on:
       - '.github/workflows/mgmt-terraform-apply.yml'
       - '.github/workflows/mgmt-terraform-destroy.yml'
 
-
 permissions:
   id-token: write
   contents: read
