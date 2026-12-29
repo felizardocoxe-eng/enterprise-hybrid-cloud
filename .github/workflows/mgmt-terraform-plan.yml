@@ -7,7 +7,7 @@ on:
     branches:
       - feature/pipeline-mgmt
     paths:
-      - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
+      - 'project-01-hybrid-infrastructure/terraform/environments/dev/**'
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
       - '.github/workflows/mgmt-terraform-plan.yml'
       - '.github/workflows/mgmt-terraform-apply.yml'
@@ -17,7 +17,7 @@ on:
     branches:
       - main
     paths:
-      - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
+      - 'project-01-hybrid-infrastructure/terraform/environments/dev/**'
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
       - '.github/workflows/mgmt-terraform-plan.yml'
       - '.github/workflows/mgmt-terraform-apply.yml'
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: project-01-hybrid-infrastructure/terraform/environments/management
+        working-directory: project-01-hybrid-infrastructure/terraform/environments/dev
 
     steps:
       - name: Checkout repository
@@ -67,8 +67,4 @@ jobs:
         env:
           TF_VAR_rg_name: ${{ vars.MGMT_RG_NAME }}
           TF_VAR_resource_group_region: ${{ vars.MGMT_RESOURCE_GROUP_REGION }}
-          TF_VAR_storage_account_mgmt_name: ${{ vars.MGMT_STORAGE_ACCOUNT_NAME }}
-          TF_VAR_account_tier_mgmt: ${{ vars.MGMT_STORAGE_ACCOUNT_TIER }}
-          TF_VAR_account_replication_type_mgmt: ${{ vars.MGMT_STORAGE_REPLICATION_TYPE }}
-          TF_VAR_container_mgmt_name: ${{ vars.MGMT_CONTAINER_NAME }}
         run: terraform plan -input=false -no-color
