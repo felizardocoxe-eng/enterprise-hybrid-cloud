@@ -4,3 +4,5 @@ module "rg_dev_local" {
   resource_group_region = var.resource_group_region
 
 }
+
+#teste
