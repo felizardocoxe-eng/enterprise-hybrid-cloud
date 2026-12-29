@@ -5,7 +5,7 @@ on:
   # 1. Dev - Feature Branch
   push:
     branches:
-      - main
+      - feature/pipeline-mgmt
     paths:
       - 'project-01-hybrid-infrastructure/terraform/environments/dev/**'
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
