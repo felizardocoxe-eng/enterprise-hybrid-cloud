@@ -1,13 +1,13 @@
-name: MGMT - Terraform Apply
+name: DEV - Terraform Apply
 
-run-name: MGMT Apply triggered by ${{ github.actor }}
+run-name: DEV Apply triggered by ${{ github.actor }}
 on:
-  # 1. Development - Feature Branch
+  # 1. Dev - Feature Branch
   push:
     branches:
       - main
     paths:
-      - 'project-01-hybrid-infrastructure/terraform/environments/management/**'
+      - 'project-01-hybrid-infrastructure/terraform/environments/dev/**'
       - 'project-01-hybrid-infrastructure/terraform/modules/**'
       - '.github/workflows/mgmt-terraform-apply.yml'
       - '.github/workflows/mgmt-terraform-plan.yml'
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: project-01-hybrid-infrastructure/terraform/environments/management
+        working-directory: project-01-hybrid-infrastructure/terraform/environments/dev
 
     steps:
       - name: Checkout repository
@@ -57,8 +57,4 @@ jobs:
         env:
           TF_VAR_rg_name: ${{ vars.MGMT_RG_NAME }}
           TF_VAR_resource_group_region: ${{ vars.MGMT_RESOURCE_GROUP_REGION }}
-          TF_VAR_storage_account_mgmt_name: ${{ vars.MGMT_STORAGE_ACCOUNT_NAME }}
-          TF_VAR_account_tier_mgmt: ${{ vars.MGMT_STORAGE_ACCOUNT_TIER }}
-          TF_VAR_account_replication_type_mgmt: ${{ vars.MGMT_STORAGE_REPLICATION_TYPE }}
-          TF_VAR_container_mgmt_name: ${{ vars.MGMT_CONTAINER_NAME }}
         run: terraform apply -input=false -auto-approve -no-color

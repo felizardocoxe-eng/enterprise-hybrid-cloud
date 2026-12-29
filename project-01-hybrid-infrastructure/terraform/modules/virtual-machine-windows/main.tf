@@ -6,7 +6,7 @@ resource "azurerm_windows_virtual_machine" "VM-LOCAL" {
   location              = var.location
   size                  = "Standard_A2_v2"
   admin_username        = "TestUser"
-  admin_password        = "P@55w0rd2026"
+  admin_password        = ""
   network_interface_ids = var.network_interface_ids
 
   priority        = "Spot"

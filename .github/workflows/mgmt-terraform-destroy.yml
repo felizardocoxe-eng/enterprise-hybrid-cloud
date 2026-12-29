@@ -1,12 +1,12 @@
-name: MGMT - Terraform Destroy
+name: DEV - Terraform Destroy
 
-run-name: MGMT Destroy triggered by ${{ github.actor }}
+run-name: DEV Destroy triggered by ${{ github.actor }}
 
 on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: 'Type DESTROY to confirm destruction of the Management environment'
+        description: 'Type DESTROY to confirm destruction of the dev environment'
         required: true
         type: string
     
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: project-01-hybrid-infrastructure/terraform/environments/management
+        working-directory: project-01-hybrid-infrastructure/terraform/environments/dev
 
     steps:
       - name: Checkout repository
@@ -60,19 +60,11 @@ jobs:
         env:
           TF_VAR_rg_name: ${{ vars.MGMT_RG_NAME }}
           TF_VAR_resource_group_region: ${{ vars.MGMT_RESOURCE_GROUP_REGION }}
-          TF_VAR_storage_account_mgmt_name: ${{ vars.MGMT_STORAGE_ACCOUNT_NAME }}
-          TF_VAR_account_tier_mgmt: ${{ vars.MGMT_STORAGE_ACCOUNT_TIER }}
-          TF_VAR_account_replication_type_mgmt: ${{ vars.MGMT_STORAGE_REPLICATION_TYPE }}
-          TF_VAR_container_mgmt_name: ${{ vars.MGMT_CONTAINER_NAME }}
         run: terraform plan -input=false -no-color
 
       - name: Terraform Destroy
         env:
           TF_VAR_rg_name: ${{ vars.MGMT_RG_NAME }}
           TF_VAR_resource_group_region: ${{ vars.MGMT_RESOURCE_GROUP_REGION }}
-          TF_VAR_storage_account_mgmt_name: ${{ vars.MGMT_STORAGE_ACCOUNT_NAME }}
-          TF_VAR_account_tier_mgmt: ${{ vars.MGMT_STORAGE_ACCOUNT_TIER }}
-          TF_VAR_account_replication_type_mgmt: ${{ vars.MGMT_STORAGE_REPLICATION_TYPE }}
-          TF_VAR_container_mgmt_name: ${{ vars.MGMT_CONTAINER_NAME }}
         run: terraform destroy --auto-approve -input=false -no-color
 
